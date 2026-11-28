@@ -1,20 +1,61 @@
-/* iSINAPSi PCXX1 – landing statica. Nessun tracker, nessun cookie, nessun CDN.
-   Testo/terminale: Matrix #00FF41 su nero. Accento PCXX1: giallo #FFD400. */
+/* iSINAPSi – landing statica. Nessun tracker, nessun cookie, nessun CDN.
+   Base comune: Matrix #00FF41 su nero, font di sistema.
+   Accento per pagina (header, pulsanti, link, selezioni, badge) in --accent.
+   PCXX1 #FFD400 · mailx #82AAFF · networKING #6D28D9 (viola già usato in UI
+   per intestazione, voce attiva e pulsante principale, src/UI/Ui.cs).
+   Su nero #6D28D9 non raggiunge il contrasto AA: i testi/link usano --accent-text. */
 :root {
   --bg: #000000;
   --bg-elev: #050805;
   --line: #00A32A;
   --text: #00FF41;
   --muted: #7DFFA3;
-  --yellow: #FFD400;
-  --yellow-ink: #000000;
-  --focus: #FFD400;
+  --accent: #00FF41;
+  --accent-ink: #000000;
+  --accent-text: var(--accent);
+  --focus: var(--accent-text);
   --danger-bg: #0A1208;
   --max: 68rem;
   --radius: 0.5rem;
   --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, "Liberation Mono", Menlo, monospace;
   --sans: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
+html[data-app="pcxx1"] {
+  --accent: #FFD400;
+  --accent-ink: #000000;
+  --accent-text: #FFD400;
+}
+html[data-app="networking"] {
+  --accent: #6D28D9;
+  --accent-ink: #FFFFFF;
+  --accent-text: #A78BFA;
+}
+html[data-app="mailx"] {
+  --accent: #82AAFF;
+  --accent-ink: #000000;
+  --accent-text: #82AAFF;
+}
+html[data-app="home"] {
+  --accent: #00FF41;
+  --accent-ink: #000000;
+  --accent-text: #00FF41;
+}
+.card-pcxx1 {
+  --accent: #FFD400;
+  --accent-ink: #000000;
+  --accent-text: #FFD400;
+}
+.card-networking {
+  --accent: #6D28D9;
+  --accent-ink: #FFFFFF;
+  --accent-text: #A78BFA;
+}
+.card-mailx {
+  --accent: #82AAFF;
+  --accent-ink: #000000;
+  --accent-text: #82AAFF;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
@@ -31,18 +72,22 @@ body {
   min-height: 100vh;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--yellow); text-underline-offset: 0.15em; }
+a { color: var(--accent-text); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 0.12em; }
 a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
 .skip {
   position: absolute;
   left: 0.75rem;
   top: -4rem;
-  background: var(--yellow);
-  color: var(--yellow-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   padding: 0.5rem 0.85rem;
   z-index: 100;
@@ -57,6 +102,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
+}
+html[data-app="pcxx1"] .site-header,
+html[data-app="networking"] .site-header,
+html[data-app="mailx"] .site-header {
+  border-bottom-color: var(--accent);
 }
 .site-header .inner {
   display: flex;
@@ -98,8 +148,8 @@ nav[aria-label="Principale"] a {
 }
 nav[aria-label="Principale"] a:hover,
 nav[aria-label="Principale"] a[aria-current="page"] {
-  color: var(--yellow);
-  border-bottom-color: var(--yellow);
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
 }
 
 .hero {
@@ -138,8 +188,23 @@ nav[aria-label="Principale"] a[aria-current="page"] {
   color: var(--text);
   background: var(--bg-elev);
 }
-.badge-yellow { border-color: var(--yellow); color: var(--yellow); }
+.badge-yellow,
+.badge-accent {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.badge-solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
 
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
 .card {
   background: var(--bg-elev);
   border: 1px solid var(--line);
@@ -148,7 +213,11 @@ nav[aria-label="Principale"] a[aria-current="page"] {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  max-width: 28rem;
+}
+.card.card-pcxx1,
+.card.card-networking,
+.card.card-mailx {
+  border-color: var(--accent);
 }
 .card h2 { margin: 0; font-family: var(--mono); font-size: 1.3rem; }
 .card .logos { display: flex; gap: 0.5rem; align-items: center; }
@@ -157,20 +226,20 @@ nav[aria-label="Principale"] a[aria-current="page"] {
 .card .meta { color: var(--muted); font-size: 0.92rem; font-family: var(--mono); }
 .btn {
   display: inline-block;
-  background: var(--yellow);
-  color: var(--yellow-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--mono);
   font-weight: 800;
   text-decoration: none;
   padding: 0.55rem 0.95rem;
   border-radius: 0.25rem;
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--accent);
   width: fit-content;
 }
 .btn:hover { filter: brightness(1.08); }
 .btn-ghost {
   background: transparent;
-  color: var(--yellow);
+  color: var(--accent-text);
 }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.4rem; }
 
@@ -178,7 +247,7 @@ main { padding-bottom: 3rem; }
 section { padding: 2.1rem 0; }
 section + section { border-top: 1px solid var(--line); }
 h2 { font-family: var(--mono); font-size: 1.45rem; line-height: 1.25; margin: 0 0 0.9rem; color: var(--text); }
-h3 { font-family: var(--mono); font-size: 1.12rem; margin: 1.5rem 0 0.55rem; color: var(--yellow); }
+h3 { font-family: var(--mono); font-size: 1.12rem; margin: 1.5rem 0 0.55rem; color: var(--accent-text); }
 p { margin: 0 0 0.85rem; }
 .muted { color: var(--muted); }
 
@@ -191,7 +260,7 @@ th, td {
   padding: 0.5rem 0.65rem;
   border-bottom: 1px solid var(--line);
 }
-th { background: #031405; font-family: var(--mono); font-weight: 700; color: var(--yellow); }
+th { background: #031405; font-family: var(--mono); font-weight: 700; color: var(--accent-text); }
 .hash {
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -201,14 +270,14 @@ th { background: #031405; font-family: var(--mono); font-weight: 700; color: var
 .mono { font-family: var(--mono); font-size: 0.9em; }
 
 .callout {
-  border-left: 4px solid var(--yellow);
+  border-left: 4px solid var(--accent);
   background: var(--bg-elev);
   padding: 0.9rem 1rem;
   margin: 1rem 0;
 }
 .callout h2, .callout h3 { margin-top: 0; }
 .disclaimer {
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--accent);
   background: var(--danger-bg);
   padding: 1.1rem 1.15rem;
 }
@@ -254,6 +323,11 @@ li { margin: 0.25rem 0; }
   padding: 1.6rem 0 2rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+html[data-app="pcxx1"] .site-footer,
+html[data-app="networking"] .site-footer,
+html[data-app="mailx"] .site-footer {
+  border-top-color: var(--accent);
 }
 .site-footer .signature { display: block; margin-bottom: 0.4rem; }
 .site-footer .signature, .site-footer .signature a { color: var(--text); }
