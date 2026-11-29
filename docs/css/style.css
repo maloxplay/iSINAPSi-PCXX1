@@ -381,3 +381,15 @@ html[data-app="mailx"] .site-footer {
 .site-footer .mascotte img{display:block;width:100%;height:100%}
 .site-footer .mascotte:hover,.site-footer .mascotte:focus-visible{transform:scale(1.05);box-shadow:0 0 12px rgba(0,255,65,.45)}
 @media (max-width:600px){.site-footer .mascotte{width:120px;height:120px}}
+
+/* Testo di prosa giustificato, senza sillabazione: si allargano gli spazi (titoli, pulsanti, tabelle, codice e aree download invariati) */
+main :is(p, li):is(:not([class]), .lead, .muted) {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+main :is(p, li) a { overflow-wrap: anywhere; }
+main :is(table, pre, code, nav, .dl-counter, .badge-row, .btn, .button, .card .meta) :is(p, li) { text-align: inherit; }
