@@ -1,0 +1,41 @@
+name: Aggiorna contatori download
+
+on:
+  schedule:
+    # 06:20 Europe/Rome in inverno, 07:20 in estate
+    - cron: "20 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-download-counts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Calcola i conteggi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/update-download-counts.py
+
+      - name: Committa solo se i numeri sono cambiati
+        run: |
+          set -euo pipefail
+          git add docs/data/downloads.json
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento nei conteggi."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: aggiorna contatori download"
+          git push
