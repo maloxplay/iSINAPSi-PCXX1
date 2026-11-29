@@ -1,0 +1,20 @@
+{
+  "comment": "Elenco configurabile dei repository pubblici da cui leggere le release (owner/repo). Lascia «repo» vuoto finché non esiste un repository pubblico: il sito mostra «in arrivo», non zero. Quando il repo esiste e ha almeno una release (anche pre-release), il contatore si attiva da solo al successivo aggiornamento del workflow. Non pubblicare networKING o mailx da qui.",
+  "products": [
+    {
+      "id": "pcxx1",
+      "name": "PCXX1",
+      "repo": "maloxplay/iSINAPSi-PCXX1"
+    },
+    {
+      "id": "networking",
+      "name": "networKING",
+      "repo": ""
+    },
+    {
+      "id": "mailx",
+      "name": "mailx",
+      "repo": ""
+    }
+  ]
+}

@@ -339,3 +339,39 @@ html[data-app="mailx"] .site-footer {
 }
 
 .card .meta { overflow-wrap: anywhere; hyphens: none; }
+
+/* Contatori scaricamenti: accento di pagina su numeri e stato «in arrivo». */
+.dl-counter[hidden] { display: none !important; }
+.dl-counter {
+  font-family: var(--mono);
+  margin: 1rem 0 0;
+}
+.dl-counter-line {
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.dl-num {
+  color: var(--accent-text);
+  font-weight: 800;
+  font-size: 1.2em;
+}
+.dl-counter-sub,
+.dl-note,
+.dl-updated {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+}
+.dl-counter-sub .dl-num { font-size: 1em; }
+.dl-counter[data-layout="compact"] {
+  margin: 0.15rem 0 0;
+}
+.dl-counter[data-layout="compact"] .dl-counter-sub,
+.dl-counter[data-layout="compact"] .dl-note,
+.dl-counter[data-layout="compact"] .dl-updated {
+  display: none;
+}
+.dl-counter[data-layout="compact"] .dl-num { font-size: 1em; }
+.dl-counter[data-layout="site"] {
+  margin: 0 0 1.1rem;
+}
