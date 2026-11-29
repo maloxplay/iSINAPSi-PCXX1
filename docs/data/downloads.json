@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T11:20:24+01:00",
+  "updated_at": "2026-11-29T21:56:23+01:00",
   "products": {
     "pcxx1": {
       "id": "pcxx1",
@@ -37,10 +37,17 @@
     "networking": {
       "id": "networking",
       "name": "networKING",
-      "repo": null,
-      "status": "coming",
-      "total": null,
-      "releases": []
+      "repo": "maloxplay/iSINAPSi-networKING",
+      "status": "available",
+      "total": 0,
+      "releases": [
+        {
+          "tag": "v0.1.0-alpha7",
+          "prerelease": true,
+          "published_at": "2026-11-29T20:55:07Z",
+          "download_count": 0
+        }
+      ]
     },
     "mailx": {
       "id": "mailx",
