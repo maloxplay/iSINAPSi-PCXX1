@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="iSINAPSi networKING, il coltellino svizzero per le reti: scansione, SSH/Telnet/seriale, scheda di rete, diagnostica, DNS e DNSSEC, speed test. Pre-release 0.1.0-alpha8 portable per Windows; per macOS 0.1.0-alpha7 in anteprima.">
+  <meta name="description" content="iSINAPSi networKING, il coltellino svizzero di rete portable per Windows: test cavo e link, speed test con jitter RFC 3550, qualità rete con MOS e bufferbloat, Wi-Fi, mappa di rete, terminali SSH/seriali e otto strumenti. Pre-release 0.1.0-alpha14.2 portable per Windows; per macOS 0.1.0-alpha7 in anteprima.">
   <meta name="author" content="iSINAPSi">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://maloxplay.github.io/iSINAPSi-PCXX1/networking.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="iSINAPSi">
-  <meta property="og:title" content="iSINAPSi networKING — pre-release 0.1.0-alpha8 · powered by Manuele overnext">
-  <meta property="og:description" content="iSINAPSi networKING, il coltellino svizzero per le reti. Pre-release 0.1.0-alpha8 portable per Windows; per macOS 0.1.0-alpha7 in anteprima.">
+  <meta property="og:title" content="iSINAPSi networKING — pre-release 0.1.0-alpha14.2 · powered by Manuele overnext">
+  <meta property="og:description" content="iSINAPSi networKING, il coltellino svizzero per le reti. Pre-release 0.1.0-alpha14.2 portable per Windows; per macOS 0.1.0-alpha7 in anteprima.">
   <meta property="og:url" content="https://maloxplay.github.io/iSINAPSi-PCXX1/networking.html">
   <meta property="og:image" content="https://maloxplay.github.io/iSINAPSi-PCXX1/img/networking-dispositivi.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="iSINAPSi networKING — pre-release 0.1.0-alpha8 · powered by Manuele overnext">
-  <meta name="twitter:description" content="iSINAPSi networKING, il coltellino svizzero per le reti. Pre-release 0.1.0-alpha8 portable per Windows; per macOS 0.1.0-alpha7 in anteprima.">
+  <meta name="twitter:title" content="iSINAPSi networKING — pre-release 0.1.0-alpha14.2 · powered by Manuele overnext">
+  <meta name="twitter:description" content="iSINAPSi networKING, il coltellino svizzero per le reti. Pre-release 0.1.0-alpha14.2 portable per Windows; per macOS 0.1.0-alpha7 in anteprima.">
   <meta name="twitter:image" content="https://maloxplay.github.io/iSINAPSi-PCXX1/img/networking-dispositivi.png">
-  <title>iSINAPSi networKING — pre-release 0.1.0-alpha8 · powered by Manuele overnext</title>
+  <title>iSINAPSi networKING — pre-release 0.1.0-alpha14.2 · powered by Manuele overnext</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="img/icone/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="img/icone/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/networking.css">
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -40,6 +41,7 @@
           <li><a href="pcxx1.html">PCXX1</a></li>
           <li><a href="networking.html" aria-current="page">networKING</a></li>
           <li><a href="mailx.html">mailx</a></li>
+          <li><a href="#terminatore">Terminatore</a></li>
           <li><a href="#download">Download</a></li>
           <li><a href="#contatto">Contatto</a></li>
         </ul>
@@ -48,90 +50,334 @@
   </header>
 
   <main id="contenuto">
-    <section class="hero">
-      <div class="wrap">
-        <div class="logos-hero">
-          <img src="img/logo-networking.png" width="80" height="80" alt="Logo iSINAPSi networKING">
+    <section class="hero nk-hero" aria-labelledby="h-nk">
+      <div class="wrap nk-hero-grid">
+        <div class="nk-hero-text">
+          <div class="logos-hero">
+            <img src="img/logo-networking.png" width="80" height="80" alt="Logo iSINAPSi networKING">
+          </div>
+          <p class="signature">iSINAPSi · powered by Manuele <a href="https://www.overnext.biz" rel="noopener" target="_blank">overnext</a></p>
+          <h1 id="h-nk">iSINAPSi™ networKING™</h1>
+          <p class="nk-kicker">&gt; il coltellino svizzero di rete, portable, per Windows<span class="nk-caret" aria-hidden="true">_</span></p>
+          <p class="lead"><b>Un solo eseguibile, nessuna installazione.</b> Test cavo e link, speed test, qualità della rete, Wi-Fi, scansione, mappa di rete, terminali SSH/seriali, configurazione delle schede, otto strumenti da banco e la diagnostica avanzata: tutto in una finestra, tutto esportabile con il timbro del tecnico. Con il <strong>Terminatore</strong>, qualsiasi computer diventa l’altro capo della prova di banda. Scritto in C# su .NET, pensato per chi la rete la tocca con le mani.</p>
+          <div class="badge-row">
+            <span class="badge badge-solid">Disponibile</span>
+            <span class="badge badge-accent">pre-release 0.1.0-alpha14.2</span>
+            <span class="badge">Windows 10/11 x64</span>
+            <span class="badge">macOS Intel e Apple Silicon (anteprima)</span>
+            <span class="badge">portable</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="#download">Download</a>
+            <a class="btn btn-ghost" href="#moduli">Esplora i moduli</a>
+            <a class="btn btn-ghost" href="https://github.com/maloxplay/iSINAPSi-networKING" target="_blank" rel="noopener">Repository GitHub</a>
+          </div>
+          <div class="dl-counter" hidden data-product="networking" data-layout="full">
+            <p class="dl-counter-line"><span class="dl-num" data-role="total"></span> <span data-role="total-label"></span></p>
+            <p class="dl-counter-sub"><span class="dl-num" data-role="latest"></span> nella <span data-role="latest-tag"></span></p>
+            <p class="dl-note">Somma dei download degli asset su GitHub, pre-release incluse.</p>
+            <p class="dl-updated">aggiornato il <time data-role="updated"></time></p>
+          </div>
         </div>
-        <p class="signature">iSINAPSi · powered by Manuele <a href="https://www.overnext.biz" rel="noopener" target="_blank">overnext</a></p>
-        <h1>iSINAPSi™ networKING™</h1>
-        <p class="lead"><b>Il coltellino svizzero per le reti</b>, per tecnici di rete. Pre-release 0.1.0-alpha8 per Windows, con scansione molto più veloce; per macOS resta in anteprima la 0.1.0-alpha7.</p>
-        <div class="badge-row">
-          <span class="badge badge-solid">Disponibile</span>
-          <span class="badge badge-accent">pre-release 0.1.0-alpha8</span>
-          <span class="badge">Windows 10/11 x64</span>
-          <span class="badge">macOS Intel e Apple Silicon (anteprima)</span>
-          <span class="badge">portable</span>
-        </div>
-        <div class="btn-row" style="justify-content:center">
-          <a class="btn" href="#download">Download</a>
-          <a class="btn btn-ghost" href="https://github.com/maloxplay/iSINAPSi-networKING" target="_blank" rel="noopener">Repository GitHub</a>
-        </div>
-        <div class="dl-counter" hidden data-product="networking" data-layout="full">
-          <p class="dl-counter-line"><span class="dl-num" data-role="total"></span> <span data-role="total-label"></span></p>
-          <p class="dl-counter-sub"><span class="dl-num" data-role="latest"></span> nella <span data-role="latest-tag"></span></p>
-          <p class="dl-note">Somma dei download degli asset su GitHub, pre-release incluse.</p>
-          <p class="dl-updated">aggiornato il <time data-role="updated"></time></p>
+        <div class="nk-term" role="img" aria-label="Terminale dimostrativo: avvio di iSINAPSi networKING e caricamento dei moduli">
+          <div class="nk-term-bar"><span></span><span></span><span></span><b>C:\Tecnico\iSINAPSi-networKING&gt;</b></div>
+          <pre class="nk-term-body" id="nk-term" aria-hidden="true">C:\Tecnico&gt; iSINAPSi-networKING.exe
+[UAC] un solo avviso all'avvio, poi nessun altro
+[dati] .\iSINAPSi-networKING-Dati\  (accanto all'exe)
+[ok] test cavo/link · client iperf3 proprio
+[ok] speed test · ping + jitter RFC 3550
+[ok] qualità rete · MOS E-model G.107 (sempl.)
+[ok] bufferbloat · voto A-F
+[ok] wi-fi · scansione · mappa di rete
+[ok] terminali SSH / seriale · schede di rete
+[ok] strumenti di rete: 8/8 caricati
+&gt; pronto. Segui il coniglio bianco_</pre>
+          <button type="button" class="nk-egg" id="nk-egg" title="Easter egg: pioggia Matrix (anche con il codice Konami o digitando «matrix»; Esc per uscire)">[ wake up, tecnico ]</button>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="h-funzioni">
+    <section aria-labelledby="h-perche" class="nk-sec">
       <div class="wrap">
-        <h2 id="h-funzioni">Cosa fa</h2>
-        <p>Un’unica finestra per le operazioni di rete che un tecnico fa sul campo, con report esportabili (CSV, HTML e PDF) e il timbro del tecnico.</p>
-        <ul>
-          <li><strong>Dispositivi</strong> — scansione Rapida o Approfondita della rete locale, preset salvabili, produttore (OUI IEEE), porte e servizi, storico dei nuovi host, azioni dal tasto destro (solo su reti per le quali si ha l’autorizzazione).</li>
-          <li><strong>Terminale e sessioni</strong> — SSH (profilo di algoritmi sicuro, verifica rigida della chiave dell’host, OTP/MFA, chiavi PPK), Telnet e seriale, organizzati per cliente e sito.</li>
-          <li><strong>Scheda di rete</strong> — stato delle interfacce, configurazione IPv4/IPv6 e profili, con anteprima dei comandi e applicazione solo dopo la conferma del sistema (UAC).</li>
-          <li><strong>Diagnostica</strong> — ping continuo, traceroute, DNS e DNSSEC, prove HTTP(S).</li>
-          <li><strong>Speed test</strong> — misura verso Internet e tra due PC in LAN, con report.</li>
-          <li><strong>Manutenzione rete</strong> — cache DNS, file hosts e collegamenti alle impostazioni di Windows, sempre su richiesta e con conferma quando si modifica il sistema.</li>
-          <li><strong>Subnet, VLAN e Wake-on-LAN</strong> — calcolatori e strumenti di supporto all’indirizzamento e all’avvio remoto.</li>
+        <h2 id="h-perche"><span class="nk-pr">$</span> cat perche.txt</h2>
+        <div class="nk-facts">
+          <div class="nk-fact"><b>0</b><span>installazioni: si estrae lo ZIP e si avvia l’exe, anche da chiavetta. Basta anche il solo exe: licenza, testi, caratteri e database dei produttori sono incorporati.</span></div>
+          <div class="nk-fact"><b>1</b><span>file eseguibile .NET normale, senza packer e senza installer. Runtime .NET 10 incluso.</span></div>
+          <div class="nk-fact"><b>1</b><span>solo avviso UAC all’avvio (dalla build 0.1.0-alpha10-test): niente conferma a ogni azione sulla rete.</span></div>
+          <div class="nk-fact"><b>⌂</b><span>tutti i dati (lavorazioni, export, sessioni, storico, log) nella cartella <code>iSINAPSi-networKING-Dati</code> accanto all’exe. Le password non finiscono mai su file.</span></div>
+        </div>
+        <p class="muted nk-small">L’eseguibile non è firmato digitalmente: al primo avvio Windows SmartScreen può avvisare. Si verifica l’impronta SHA-256 dello ZIP e si sceglie «Ulteriori informazioni › Esegui comunque».</p>
+      </div>
+    </section>
+
+
+    <section id="terminatore" aria-labelledby="h-term" class="nk-sec">
+      <div class="wrap">
+        <h2 id="h-term"><span class="nk-pr">$</span> ./Terminatore --ascolta</h2>
+        <article class="nk-mod" aria-labelledby="m-terminatore">
+          <div class="nk-mod-text">
+            <p class="nk-tag">00 · terminatore</p>
+            <h3 id="m-terminatore">Qualsiasi computer diventa l’altro capo della prova</h3>
+            <p>Per misurare davvero un cavo, un tratto di LAN o la banda fra due uffici non serve un instrumentario da laboratorio: basta un secondo computer. <strong>iSINAPSi networKING Terminatore</strong> è un piccolo eseguibile portable, nello ZIP a parte, che trasforma qualsiasi PC Windows in un endpoint/server di prova.</p>
+            <ul class="nk-list">
+              <li>Si estrae, si avvia, si preme AVVIA: l’altro capo è pronto. Sul primo computer si apre iSINAPSi networKING (Test cavo / link oppure Speed test › LAN) e si punta al Terminatore.</li>
+              <li>Si ottiene una prova di banda e throughput sulla rete locale, fra due macchine vere, <strong>senza hardware dedicato</strong> e senza programmi esterni da installare.</li>
+              <li>Parla il protocollo di iperf3 (TCP/UDP, direzioni, più flussi) sulla porta 5201, mostra gli indirizzi del PC e la velocità dal vivo, tiene un registro, si può fermare dopo N prove e propone una regola temporanea del firewall (tolta all’uscita).</li>
+              <li>Non chiede l’amministratore, se non per quella regola. In alternativa, sull’altro PC si può avviare il server LAN incluso in iSINAPSi networKING.</li>
+            </ul>
+            <p><a class="btn" href="#download">⬇ ZIP del Terminatore</a></p>
+          </div>
+          <div class="nk-mod-shots">
+            <figure><a href="img/networking/terminatore.webp"><img src="img/networking/terminatore.webp" width="1100" height="740" loading="lazy" alt="Finestra di iSINAPSi networKING Terminatore: pulsante FERMA, porta 5201 in ascolto, velocità di andata e ritorno e registro della sessione."></a><figcaption>Il Terminatore in ascolto sulla porta 5201: qualsiasi PC diventa l’altro capo della prova.</figcaption></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="moduli" aria-labelledby="h-moduli" class="nk-sec">
+      <div class="wrap">
+        <h2 id="h-moduli"><span class="nk-pr">$</span> ls ./moduli</h2>
+        <p>Questa è la pre-release <strong>0.1.0-alpha14.2</strong>, ora pubblicata: le funzioni descritte qui sotto sono quelle dello ZIP che si scarica oggi. Le schermate sono catture reali del programma con <strong>dati di esempio</strong>.</p>
+
+        <article class="nk-mod" aria-labelledby="m-cavo">
+          <div class="nk-mod-text">
+            <p class="nk-tag">01 · test cavo / link</p>
+            <h3 id="m-cavo">Il cavo sotto interrogatorio</h3>
+            <p>Il cavo in prova va fra la scheda di rete del PC e un «terminatore» all’altro capo. iSINAPSi networKING parla il protocollo di iperf3 con un <strong>client proprio</strong> (nessun programma esterno incluso): ping, poi download, upload e i due sensi insieme, UDP con perdite e jitter, velocità/duplex/MTU e contatori d’errore prima e dopo.</p>
+            <ul class="nk-list">
+              <li><strong>iSINAPSi networKING Terminatore</strong>: piccolo exe portable per l’altro capo, server compatibile iperf3 (TCP/UDP, <code>-R</code>, <code>--bidir</code>, <code>-P</code>) sulla porta 5201, scritto da zero; regola del firewall proposta all’avvio e tolta all’uscita.</li>
+              <li>In alternativa: un altro PC con iSINAPSi networKING, un server iperf3, oppure «Solo link» (velocità e duplex negoziati, stabilità, errori: esito LINK OK / LINK KO).</li>
+              <li><strong>Taratura</strong> con un cordone corto noto buono: misura il tetto reale della catena PC + scheda + terminatore. Ogni cavo riporta il valore assoluto e la % della taratura; esito CONFORME se resta almeno al 90%.</li>
+              <li>Fondo scala per categoria (Cat. 5 → 100 Mbit/s, 5e/6 → 1 Gbit/s, 6A/7 → 10 Gbit/s); in questa versione l’esito è valutato fino a 1 Gbit/s. Riferimento: con MTU 1500 il massimo pratico TCP è circa 941 Mbit/s a 1 Gbit/s (RFC 6349).</li>
+              <li><strong>Lampeggio porta</strong>: la scheda cablata si disattiva e riattiva ogni 2 s, il LED sullo switch lampeggia e la presa si ritrova.</li>
+            </ul>
+          </div>
+          <div class="nk-mod-shots">
+            <figure><a href="img/networking/test-cavo-esito.webp"><img src="img/networking/test-cavo-esito.webp" width="1400" height="887" loading="lazy" alt="Test cavo / link: tachimetro con 893 Mbit/s in download, tessere ping, download, upload, jitter ed entrambi, esito CONFORME con le motivazioni."></a><figcaption>Test cavo: tachimetro, taratura e motivazioni dell’esito (dati di esempio).</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="nk-mod" aria-labelledby="m-speed">
+          <div class="nk-mod-text">
+            <p class="nk-tag">02 · speed test</p>
+            <h3 id="m-speed">Tachimetro da cabina di pilotaggio</h3>
+            <p>Speed test verso Internet o tra due PC in LAN, con un tachimetro dalle <strong>lancette in stile altimetro aeronautico</strong>: download (verde lime) e upload (viola) con la stessa sagoma, la lancetta del download all’82% della lunghezza e disegnata sopra, così con valori vicini si vedono entrambe.</p>
+            <ul class="nk-list">
+              <li>Accanto al tachimetro due grafici <strong>dal vivo</strong>: «Ping per campione» e «Jitter |ping<sub>i</sub> − ping<sub>i−1</sub>|» con il valore secondo RFC 3550, soglie colorate e linee min/media/max.</li>
+              <li>A fine test i grafici restano fissi sui risultati finali; gli stessi grafici finiscono negli export PDF/HTML.</li>
+              <li>Storico locale e privato di ogni misura, Internet e LAN.</li>
+            </ul>
+          </div>
+          <div class="nk-mod-shots">
+            <figure><a href="img/networking/speedtest-grafici.webp"><img src="img/networking/speedtest-grafici.webp" width="1400" height="644" loading="lazy" alt="Speed test Internet: tachimetro con lancette download e upload, tessere ping 12,5 ms, download 743, upload 93,3, jitter 4,80 e grafici ping e jitter per campione."></a><figcaption>Speed test con grafici live di ping e jitter (dati di esempio).</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="nk-mod" aria-labelledby="m-qual">
+          <div class="nk-mod-text">
+            <p class="nk-tag">03 · qualità rete</p>
+            <h3 id="m-qual">Chi ha rotto la chiamata?</h3>
+            <p>Un test in background da 1 a 240 minuti (o continuo) che misura le tratte una per una e attribuisce il problema a chi ce l’ha davvero.</p>
+            <ul class="nk-list">
+              <li><strong>Tratte</strong>: PC → gateway / access point (LAN o Wi-Fi), gateway → primo hop del gestore (trovato con un traceroute), Internet (DNS pubblici) e servizi di videochiamata e messaggistica via TCP 443.</li>
+              <li>Campioni ICMP ogni 200 ms per tratta: latenza min/media/p95/max, <strong>jitter RFC 3550</strong>, perdite e burst, interruzioni oltre 1 s.</li>
+              <li><strong>MOS</strong> stimato con E-model ITU-T G.107 semplificato (formula nel PDF) e punteggio 0-100 per tratta.</li>
+              <li><strong>Bufferbloat</strong>: latenza a vuoto contro latenza sotto carico (20 s download + 20 s upload), voto A-F.</li>
+              <li>Chiamata simulata UDP verso il Terminatore: voce 50 pacchetti/s da 160 byte, video 125 pacchetti/s da 1200 byte.</li>
+              <li>Diagnosi automatica in italiano (LAN cablata, Wi-Fi, linea del gestore o servizio) e linea temporale in stile «power quality» con le anomalie scritte sulla curva.</li>
+            </ul>
+          </div>
+          <div class="nk-mod-shots">
+            <figure><a href="img/networking/qualita-rete.webp"><img src="img/networking/qualita-rete.webp" width="1400" height="824" loading="lazy" alt="Qualità rete: tessere per tratta con punteggio e MOS, voto bufferbloat e linea temporale con picchi, jitter, perdite, roaming Wi-Fi e bufferbloat."></a><figcaption>Punteggio per tratta, MOS e linea temporale («Dati di esempio» del programma).</figcaption></figure>
+            <figure><a href="img/networking/qualita-diagnosi.webp"><img src="img/networking/qualita-diagnosi.webp" width="1400" height="1000" loading="lazy" alt="Qualità rete: grafico del segnale Wi-Fi con roaming e diagnosi automatica che attribuisce i problemi a Wi-Fi e linea del gestore."></a><figcaption>Diagnosi automatica con le evidenze.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="nk-mod" aria-labelledby="m-wifi">
+          <div class="nk-mod-text">
+            <p class="nk-tag">04 · wi-fi survey</p>
+            <h3 id="m-wifi">L’etere, decodificato</h3>
+            <ul class="nk-list">
+              <li>Reti viste dalla scheda (Native Wifi API di Windows): SSID, BSSID, produttore (OUI), segnale in dBm con media/min/max, canale, banda 2,4/5/6 GHz, larghezza 20-320 MHz, sicurezza, standard fino a 802.11be, flussi MIMO, BSS Load, roaming 802.11k/v/r.</li>
+              <li>«Dettagli IE»: Information Element decodificati (HT/VHT/HE/EHT, RSN, Mobility Domain…).</li>
+              <li>«Segnale nel tempo» con scansione continua e «Uso dei canali» con canale consigliato per banda.</li>
+              <li>Rilievi con nome e punto, confronto fra rilievi, export CSV/HTML/PDF. Nessuna geolocalizzazione salvata.</li>
+            </ul>
+          </div>
+          <div class="nk-mod-shots">
+            <figure><a href="img/networking/wifi-segnale.webp"><img src="img/networking/wifi-segnale.webp" width="1400" height="419" loading="lazy" alt="Wi-Fi: grafico del segnale nel tempo in dBm per quattro reti, con fasce ottimo, buono, sufficiente, scarso e insufficiente."></a><figcaption>Segnale nel tempo (build di prova precedente, dati di esempio).</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="nk-mod" aria-labelledby="m-mappa">
+          <div class="nk-mod-text">
+            <p class="nk-tag">05 · scansione e mappa di rete</p>
+            <h3 id="m-mappa">La rete, vista dall’alto</h3>
+            <p>«Rileva rete» sulla subnet della scheda scelta: ping parallelo, tabella ARP, produttore dal MAC (database OUI offline), nomi DNS/NetBIOS/mDNS. Icone disegnate da zero per router, switch, AP, PC, stampanti, telefoni VoIP, NAS, telecamere.</p>
+            <ul class="nk-list">
+              <li><strong>Vista schede</strong> (per stampa e PDF) e <strong>Vista live</strong> con archi animati colorati per banda e tipo di collegamento.</li>
+              <li>Layout <strong>albero</strong> dal gateway, <strong>stella</strong>, <strong>griglia</strong> e <strong>manuale</strong> con selezione multipla, allinea/distribuisci, gruppi per zona/piano/armadio.</li>
+              <li><strong>Monitoraggio</strong> continuo con allarmi di caduta e ritorno e storico.</li>
+              <li>Stampa A4/A3 con mappa divisa in riquadri e riferimenti; PDF vettoriale, PNG, SVG, CSV, HTML.</li>
+            </ul>
+          </div>
+          <div class="nk-mod-shots nk-two">
+            <figure><a href="img/networking/mappa-schede-albero.webp"><img src="img/networking/mappa-schede-albero.webp" width="1400" height="824" loading="lazy" alt="Mappa di rete in vista schede con layout ad albero: gateway, switch, access point, PC e stampanti con IP e stato."></a><figcaption>Vista schede, layout albero.</figcaption></figure>
+            <figure><a href="img/networking/mappa-live-albero.webp"><img src="img/networking/mappa-live-albero.webp" width="1400" height="824" loading="lazy" alt="Mappa di rete in vista live: nodi circolari collegati da archi colorati per banda."></a><figcaption>Vista live con archi per banda.</figcaption></figure>
+            <figure class="nk-span"><a href="img/networking/mappa-stampa-a4.webp"><img src="img/networking/mappa-stampa-a4.webp" width="1400" height="824" loading="lazy" alt="Anteprima di stampa della mappa su A4 orizzontale divisa in riquadri con riferimenti."></a><figcaption>Anteprima di stampa A4: pagina 1 = quadro d’insieme, poi i riquadri (dati di esempio).</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="nk-mod" aria-labelledby="m-term">
+          <div class="nk-mod-text">
+            <p class="nk-tag">06 · terminali e schede di rete</p>
+            <h3 id="m-term">Console, SSH e schede, senza cambiare finestra</h3>
+            <ul class="nk-list">
+              <li><strong>Terminali SSH, Telnet e seriali</strong> organizzati per cliente e sito; SSH con verifica della chiave dell’host. Porte COM rilevate con nome leggibile, velocità, bit, parità, stop e flusso.</li>
+              <li><strong>Configurazione schede</strong>: stato delle interfacce, IPv4/IPv6, DNS e profili, con anteprima dei comandi prima di applicarli; attiva/disattiva, «Escludi dai test».</li>
+              <li>Ogni test sceglie la scheda giusta: «Automatica» segue la rotta predefinita e scarta schede virtuali e VPN, se non scelte a mano.</li>
+            </ul>
+          </div>
+          <div class="nk-mod-shots">
+            <figure><a href="img/networking/terminale-ssh.webp"><img src="img/networking/terminale-ssh.webp" width="1160" height="400" loading="lazy" alt="Terminale SSH collegato a uno switch di esempio con l’elenco delle interfacce e delle VLAN."></a><figcaption>Sessione SSH verso uno switch di laboratorio (build di prova precedente).</figcaption></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="strumenti" aria-labelledby="h-strumenti" class="nk-sec">
+      <div class="wrap">
+        <h2 id="h-strumenti"><span class="nk-pr">$</span> ./strumenti --tutti <span class="nk-dim">(8)</span></h2>
+        <p>Otto schede, una barra di avanzamento comune, export CSV/HTML/PDF nella cartella della lavorazione attiva.</p>
+        <ol class="nk-tools">
+          <li><b>Calcolatore IPv4/IPv6 + ACL</b><span>maschera, wildcard e righe ACL pronte; IPv6 con rete, primo/ultimo, subnet /64, tipo, forma estesa/compatta e zona inversa ip6.arpa.</span></li>
+          <li><b>Scansione porte autorizzata</b><span>connessione TCP completa con lettura del banner, nessuna tecnica invasiva; conferma obbligatoria, solo indirizzi privati delle sottoreti collegate, massimo 1024 indirizzi, ogni scansione nel log. In questa versione un errore che chiudeva il programma durante la scansione è stato corretto; le etichette delle porte sono neutre (la 9100 è «Stampa di rete (RAW)»).</span></li>
+          <li><b>DHCP abusivo</b><span>un DHCPDISCOVER con MAC temporaneo (nessun indirizzo preso) e 10 s di ascolto delle OFFER: più server = problema.</span></li>
+          <li><b>Analisi DNS + test hijack</b><span>server del PC e pubblici, 3 ripetizioni, min/media/p95/max e controllo di dirottamento con un nome inesistente.</span></li>
+          <li><b>Wake-on-LAN + multi-ping</b><span>magic packet e monitor fino a 64 destinazioni (1 ping/s) con perdite, jitter RFC 3550 e ultima risposta.</span></li>
+          <li><b>LLDP/CDP via pktmon</b><span>cattura passiva con lo strumento di sistema di Windows, nessun driver di terze parti; durata configurabile (predefinito 65 s). «Interrompi» o Esc fermano subito la cattura, mostrano i vicini già ricevuti e permettono l’export parziale; la sessione viene chiusa anche uscendo dal programma.</span></li>
+          <li><b>Backup config SSH</b><span>solo comandi di lettura, password chiesta ogni volta e mai salvata, chiave dell’host verificata, più una copia con i segreti mascherati.</span></li>
+          <li><b>Calcolatore PoE</b><span>budget dello switch per classe IEEE 802.3af/at/bt (15,4 / 30 / 45 / 60 / 75 / 90 W alla porta), margine, porte necessarie, avviso oltre l’80%.</span></li>
+        </ol>
+        <p>Ogni operazione lunga (scansione, DHCP, DNS, backup, LLDP, prove di banda…) si interrompe con il pulsante <strong>Interrompi</strong> o con il tasto <strong>Esc</strong>: i risultati già raccolti restano visibili ed esportabili. Se un errore non recuperabile dovesse chiudere il programma, i dettagli finiscono in un file <code>crash-….log</code> nella cartella dati e al riavvio una notifica lo ricorda.</p>
+        <div class="gallery nk-gallery">
+          <figure><a href="img/networking/strumenti-ip.webp"><img src="img/networking/strumenti-ip.webp" width="1400" height="858" loading="lazy" alt="Calcolatore IP con un prefisso IPv6 di documentazione: rete, primo, ultimo, numero di subnet /64 e zona inversa."></a><figcaption>Calcolatore IP (IPv6).</figcaption></figure>
+          <figure><a href="img/networking/strumenti-dhcp.webp"><img src="img/networking/strumenti-dhcp.webp" width="1400" height="858" loading="lazy" alt="DHCP abusivo: due server DHCP rispondono, uno non atteso."></a><figcaption>DHCP abusivo: due server rispondono.</figcaption></figure>
+          <figure><a href="img/networking/strumenti-dns.webp"><img src="img/networking/strumenti-dns.webp" width="1400" height="858" loading="lazy" alt="Analisi DNS: tempi di risposta di quattro server e avviso di dirottamento NXDOMAIN sul server locale."></a><figcaption>Analisi DNS con avviso di dirottamento.</figcaption></figure>
+          <figure><a href="img/networking/strumenti-wol-ping.webp"><img src="img/networking/strumenti-wol-ping.webp" width="1400" height="858" loading="lazy" alt="Wake-on-LAN e ping multiplo verso sei destinazioni con perdite, latenze, jitter e stato."></a><figcaption>WoL e ping multiplo.</figcaption></figure>
+          <figure><a href="img/networking/strumenti-lldp-cdp.webp"><img src="img/networking/strumenti-lldp-cdp.webp" width="1400" height="858" loading="lazy" alt="LLDP/CDP: vicini decodificati con nome apparato, porta, IP di gestione e VLAN."></a><figcaption>LLDP/CDP con pktmon.</figcaption></figure>
+          <figure><a href="img/networking/strumenti-poe.webp"><img src="img/networking/strumenti-poe.webp" width="1400" height="887" loading="lazy" alt="Calcolatore PoE: budget superato e porta insufficiente per un dispositivo di classe 6, con la lavorazione attiva nella barra in alto."></a><figcaption>Calcolatore PoE, con la lavorazione attiva in alto.</figcaption></figure>
+        </div>
+        <p class="muted nk-small">Tutte le schermate degli strumenti riportano dati inventati per l’immagine di esempio.</p>
+      </div>
+    </section>
+
+
+    <section id="avanzata" aria-labelledby="h-adv" class="nk-sec">
+      <div class="wrap">
+        <h2 id="h-adv"><span class="nk-pr">$</span> ./diagnostica --avanzata</h2>
+        <p>Nella 0.1.0-alpha14.2 arriva una sezione nuova, pensata per il banco del tecnico quando il problema sta un passo oltre il ping. Ogni scheda ha la barra con percentuale reale e tempo, e l’esportazione CSV/HTML/PDF con il timbro nella lavorazione attiva.</p>
+        <ol class="nk-tools">
+          <li><b>Starlink locale</b><span>legge solo la diagnostica ufficiale del dispositivo collegato a questa rete (parabola o router). Messaggi chiari se non è raggiungibile o se il firmware non offre quella richiesta. Nessuna misura inventata di latenza, portata o ostruzione.</span></li>
+          <li><b>MTU / MSS</b><span>cerca la dimensione massima del pacchetto sul percorso, con il bit «non frammentare», e ne ricava il MSS.</span></li>
+          <li><b>Traceroute visuale</b><span>in stile MTR: giri ripetuti, perdite e tempi per ogni salto, con grafico e verdetto.</span></li>
+          <li><b>Lettore SNMP</b><span>versioni 1 e 2c; la community viene chiesta al momento e non è mai salvata in chiaro. Interfacce, contatori, errori e, se presente, PoE.</span></li>
+          <li><b>Analisi VoIP</b><span>chiamate SIP e flussi RTP da un file di cattura o da pktmon: jitter secondo RFC 3550 e MOS stimato con E-model G.107.</span></li>
+          <li><b>Console interna</b><span>scan, ping, DNS, PoE, MTU, traceroute, SNMP e WoL da una riga di comando, con cronologia e output nella lavorazione.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="lavorazioni" aria-labelledby="h-lav" class="nk-sec">
+      <div class="wrap nk-cols">
+        <div>
+          <h2 id="h-lav"><span class="nk-pr">$</span> export --timbro</h2>
+          <p>A ogni apertura si sceglie <strong>«Nuovo lavoro»</strong> (nome, cliente, luogo, tecnico, note, data automatica), <strong>«Riapri lavoro esistente»</strong> oppure «Salta». La lavorazione attiva dà intestazione e cartella comuni a tutti i test: cavo, Wi-Fi, speed test, qualità rete, mappa, strumenti.</p>
+          <ul class="nk-list">
+            <li>Export <strong>CSV, HTML e PDF</strong> con il <strong>timbro del tecnico</strong>, grafici e tachimetri ad alta risoluzione.</li>
+            <li>Per il test cavo tre documenti: risultato completo, risultato sintetico su una pagina, relazione tecnica per il cliente.</li>
+            <li>Salvataggio automatico dopo ogni prova (<code>session.json</code>, CSV UTF-8, testo leggibile) con copia <code>.bak</code>; storico e confronto fra lavorazioni.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 id="h-dati"><span class="nk-pr">$</span> where /dati</h2>
+          <p>Dalla build 0.1.0-alpha13-test <strong>tutti i dati vanno solo accanto all’exe</strong>, in <code>iSINAPSi-networKING-Dati</code>: Lavorazioni, Esportazioni, Sessioni, Storico, Rilievi Wi-Fi, Log. Nessuna cartella di riserva automatica: se lì non si può scrivere (o il programma è avviato dall’interno dello ZIP) compare un messaggio breve con «Scegli cartella…» o «Esci», e prima della scelta non viene scritto nulla.</p>
+          <figure class="nk-small-fig"><img src="img/networking/avvio-da-zip.webp" width="700" height="250" loading="lazy" alt="Messaggio di iSINAPSi networKING avviato dall’interno dello ZIP con i pulsanti Scegli cartella e Esci."><figcaption>Avvio dall’interno dello ZIP: nessun salvataggio finché non si sceglie.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="cofano" aria-labelledby="h-cofano" class="nk-sec">
+      <div class="wrap">
+        <h2 id="h-cofano"><span class="nk-pr">$</span> sudo apri --cofano</h2>
+        <p>Numeri presi dal repository del progetto (commit <code>122da48</code> del 01/12/2026, build 0.1.0-alpha14.2), non stime.</p>
+        <div class="nk-stats">
+          <div class="nk-stat"><b data-count="1616">1.616</b><span>controlli automatici del nucleo superati</span></div>
+          <div class="nk-stat"><b data-count="1257">1.257</b><span>controlli automatici dell’interfaccia superati</span></div>
+          <div class="nk-stat"><b data-count="131">131</b><span>file sorgente C# nell’applicazione</span></div>
+          <div class="nk-stat"><b data-count="28077">28.077</b><span>righe di C# nell’applicazione</span></div>
+          <div class="nk-stat"><b data-count="18">18</b><span>file di modulo in <code>src/Modules</code></span></div>
+        </div>
+        <div class="table-wrap">
+          <table class="nk-spec">
+            <caption>Scheda tecnica</caption>
+            <tbody>
+              <tr><th scope="row">Linguaggio / runtime</th><td>C# su .NET 10, self-contained, file singolo, trimming parziale, nessun packer</td></tr>
+              <tr><th scope="row">Interfaccia</th><td>Avalonia, finestre adattive fino a 800×560 e scala 125-150%</td></tr>
+              <tr><th scope="row">Throughput</th><td>client del protocollo iperf3 scritto in proprio; Terminatore compatibile iperf3 sulla porta 5201</td></tr>
+              <tr><th scope="row">Jitter / voce</th><td>RFC 3550 · MOS con E-model ITU-T G.107 semplificato · bufferbloat A-F</td></tr>
+              <tr><th scope="row">Campionamento qualità</th><td>ICMP ogni 200 ms per tratta, test da 1 a 240 minuti o continuo</td></tr>
+              <tr><th scope="row">LLDP/CDP</th><td>pktmon di Windows (Windows 10 2004+), nessun driver di terze parti</td></tr>
+              <tr><th scope="row">Produttori</th><td>database OUI offline incorporato</td></tr>
+              <tr><th scope="row">PDF</th><td>generati localmente, con timbro del tecnico</td></tr>
+              <tr><th scope="row">Pacchetto</th><td>ZIP portable 0.1.0-alpha14.2: 25.492.688 byte (Terminatore: 16.217.279 byte)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted nk-small">I conteggi dei controlli sono quelli della suite eseguita sulla 0.1.0-alpha14.2 prima della pubblicazione; le righe di codice contano i file <code>.cs</code> versionati in <code>src/</code>.</p>
+      </div>
+    </section>
+
+    <section id="requisiti" aria-labelledby="h-req" class="nk-sec">
+      <div class="wrap">
+        <h2 id="h-req"><span class="nk-pr">$</span> systeminfo | requisiti</h2>
+        <ul class="nk-list">
+          <li><strong>Windows 11 x64</strong> (anche ARM64 in emulazione) o <strong>Windows 10 x64 1607</strong> o successiva. Runtime .NET 10 incluso nell’eseguibile.</li>
+          <li>Diritti di amministratore all’avvio (un solo avviso UAC, dalla build 0.1.0-alpha10-test): servono per configurare le schede, il lampeggio porta, la regola temporanea del firewall, il file hosts, il DHCP abusivo e pktmon.</li>
+          <li>Una cartella scrivibile accanto all’exe (oppure una scelta a mano).</li>
+          <li>Per il test cavo con throughput: un secondo capo (Terminatore, un altro PC con iSINAPSi networKING o un server iperf3).</li>
+          <li>Wi-Fi su Windows 11 24H2 e successivi: il permesso di localizzazione per le app desktop deve essere attivo (Windows lega a quel permesso la lettura delle reti).</li>
         </ul>
       </div>
     </section>
 
-    <section aria-labelledby="h-schermate">
-      <div class="wrap">
-        <h2 id="h-schermate">Schermate</h2>
-        <div class="gallery">
-          <figure class="shot-wide">
-            <img src="img/networking-dispositivi.png" width="1700" height="980" alt="Finestra Dispositivi di iSINAPSi networKING: elenco di host di esempio in una rete 192.168.10.0/24, con nome, produttore, tipo e porte.">
-            <figcaption>Scansione dispositivi (dati di esempio in una rete di laboratorio).</figcaption>
-          </figure>
-          <figure>
-            <img src="img/networking-scheda-di-rete.png" width="1700" height="980" alt="Finestra Scheda di rete: elenco interfacce con stato e pannello di configurazione rapida IPv4, con indirizzi di esempio.">
-            <figcaption>Scheda di rete: stato delle interfacce e configurazione rapida.</figcaption>
-          </figure>
-          <figure>
-            <img src="img/networking-speedtest-internet.png" width="1700" height="980" alt="Finestra Speed test Internet di iSINAPSi networKING, con risultato di esempio e indirizzo del client oscurato.">
-            <figcaption>Speed test Internet (indirizzo del client oscurato nei dati di esempio).</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
     <section id="download" aria-labelledby="h-dl">
       <div class="wrap">
-        <h2 id="h-dl">Download — 0.1.0-alpha8 per Windows (pre-release)</h2>
+        <h2 id="h-dl">Download — 0.1.0-alpha14.2 per Windows (pre-release)</h2>
         <div class="btn-row">
-          <a class="btn" href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha8/iSINAPSi-networKING-Portable-0.1.0-alpha8-win-x64.zip">⬇ Windows x64 0.1.0-alpha8 (ZIP portable)</a>
+          <a class="btn" href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha14.2/iSINAPSi-networKING-Portable-0.1.0-alpha14.2-win-x64.zip">⬇ Windows x64 0.1.0-alpha14.2 (ZIP portable)</a>
+          <a class="btn" href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha14.2/iSINAPSi-networKING-Terminatore-Portable-0.1.0-alpha14.2-win-x64.zip">⬇ Terminatore Windows x64 0.1.0-alpha14.2</a>
           <a class="btn btn-ghost" href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha7/iSINAPSi-networKING-Portable-0.1.0-alpha7-osx-arm64.zip">⬇ macOS Apple Silicon 0.1.0-alpha7</a>
           <a class="btn btn-ghost" href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha7/iSINAPSi-networKING-Portable-0.1.0-alpha7-osx-x64.zip">⬇ macOS Intel 0.1.0-alpha7</a>
         </div>
-        <p>Windows: file della <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/tag/v0.1.0-alpha8" target="_blank" rel="noopener">pre-release v0.1.0-alpha8</a> su GitHub, con la scansione della rete molto più veloce, il nuovo profilo «Lampo» e la correzione dell’errore alla chiusura con la X. macOS: la 0.1.0-alpha8 per Mac arriverà dopo i test; nel frattempo resta disponibile la <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/tag/v0.1.0-alpha7" target="_blank" rel="noopener">pre-release v0.1.0-alpha7</a> (anteprima). Nessuna installazione: si estrae lo ZIP e si avvia il programma (exe .NET normale, senza packer, senza privilegi all’avvio). Impronte SHA-256 da <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha8/SHA256SUMS-0.1.0-alpha8.txt">SHA256SUMS-0.1.0-alpha8.txt</a> (Windows) e <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha7/SHA256SUMS-0.1.0-alpha7.txt">SHA256SUMS-0.1.0-alpha7.txt</a> (macOS). I file non sono firmati digitalmente (né notarizzati su macOS): su Windows SmartScreen può avvisare, su macOS si apre con Control-clic › Apri.</p>
+        <p>Windows: file della <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/tag/v0.1.0-alpha14.2" target="_blank" rel="noopener">pre-release v0.1.0-alpha14.2</a> su GitHub. Lo ZIP principale è iSINAPSi networKING; lo ZIP del <strong>Terminatore</strong> trasforma un secondo computer nell’altro capo della prova di banda, senza hardware dedicato. macOS: la 0.1.0-alpha14.2 per Mac arriverà dopo i test; nel frattempo resta disponibile la <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/tag/v0.1.0-alpha7" target="_blank" rel="noopener">pre-release v0.1.0-alpha7</a> (anteprima). Nessuna installazione: si estrae lo ZIP e si avvia il programma (exe .NET normale, senza packer). Su Windows il programma chiede i diritti di amministratore <strong>una sola volta all’avvio</strong>. Impronte SHA-256 da <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha14.2/SHA256SUMS-0.1.0-alpha14.2.txt">SHA256SUMS-0.1.0-alpha14.2.txt</a> (Windows) e <a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha7/SHA256SUMS-0.1.0-alpha7.txt">SHA256SUMS-0.1.0-alpha7.txt</a> (macOS). I file non sono firmati digitalmente (né notarizzati su macOS): su Windows SmartScreen può avvisare, su macOS si apre con Control-clic › Apri.</p>
         <div class="table-wrap">
           <table>
-            <caption>File scaricabili (Windows 0.1.0-alpha8, macOS 0.1.0-alpha7), dimensioni e impronte SHA-256</caption>
+            <caption>File scaricabili (Windows 0.1.0-alpha14.2, macOS 0.1.0-alpha7), dimensioni e impronte SHA-256</caption>
             <thead>
               <tr><th>File</th><th>Sistema</th><th>Dimensione</th><th>SHA-256</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha8/iSINAPSi-networKING-Portable-0.1.0-alpha8-win-x64.zip"><code>iSINAPSi-networKING-Portable-0.1.0-alpha8-win-x64.zip</code></a> <span class="badge badge-yellow">consigliato</span></td>
+                <td><a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha14.2/iSINAPSi-networKING-Portable-0.1.0-alpha14.2-win-x64.zip"><code>iSINAPSi-networKING-Portable-0.1.0-alpha14.2-win-x64.zip</code></a> <span class="badge badge-yellow">consigliato</span></td>
                 <td>Windows 10/11 x64, ZIP portable</td>
-                <td>23,7 MB (24.889.855 byte)</td>
-                <td class="hash">d25b3e5984e0de528ae3103779d09fea67d79cae8cba4d8d8c61a6648a04e03e</td>
+                <td>24,3 MB (25.492.688 byte)</td>
+                <td class="hash">af9f141b1e32a250acdc519bbc246b2b3298a8c7cdf1c99fc399a32a0f873eba</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha14.2/iSINAPSi-networKING-Terminatore-Portable-0.1.0-alpha14.2-win-x64.zip"><code>iSINAPSi-networKING-Terminatore-Portable-0.1.0-alpha14.2-win-x64.zip</code></a></td>
+                <td>Windows 10/11 x64, ZIP portable del Terminatore</td>
+                <td>15,5 MB (16.217.279 byte)</td>
+                <td class="hash">a8afdfc14ae5c17209858a0628ac6519b942b27c64834f56874f9df3bbd82b6b</td>
               </tr>
               <tr>
                 <td><a href="https://github.com/maloxplay/iSINAPSi-networKING/releases/download/v0.1.0-alpha7/iSINAPSi-networKING-Portable-0.1.0-alpha7-osx-arm64.zip"><code>iSINAPSi-networKING-Portable-0.1.0-alpha7-osx-arm64.zip</code></a></td>
@@ -168,5 +414,6 @@
     </div>
   </footer>
   <script src="js/downloads.js" defer></script>
+  <script src="js/networking.js" defer></script>
 </body>
 </html>

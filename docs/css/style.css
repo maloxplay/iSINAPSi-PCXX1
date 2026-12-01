@@ -393,3 +393,87 @@ main :is(p, li):is(:not([class]), .lead, .muted) {
 }
 main :is(p, li) a { overflow-wrap: anywhere; }
 main :is(table, pre, code, nav, .dl-counter, .badge-row, .btn, .button, .card .meta) :is(p, li) { text-align: inherit; }
+
+/* ===== Stile epico condiviso (hero a scanline, kicker, fatti, reveal). Accento da data-app. ===== */
+.epic-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.6rem 0 2.4rem;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,255,65,.05) 0 1px, transparent 1px 3px),
+    radial-gradient(60rem 30rem at 85% 10%, rgba(0,255,65,.16), transparent 60%),
+    linear-gradient(180deg, #021204 0%, #000 100%);
+}
+html[data-app="pcxx1"] .epic-hero {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,212,0,.06) 0 1px, transparent 1px 3px),
+    radial-gradient(60rem 30rem at 85% 10%, rgba(255,212,0,.22), transparent 60%),
+    linear-gradient(180deg, #120e00 0%, #000 100%);
+}
+html[data-app="mailx"] .epic-hero {
+  background:
+    repeating-linear-gradient(0deg, rgba(130,170,255,.07) 0 1px, transparent 1px 3px),
+    radial-gradient(60rem 30rem at 85% 10%, rgba(130,170,255,.22), transparent 60%),
+    linear-gradient(180deg, #000612 0%, #000 100%);
+}
+.epic-hero h1 { text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent); }
+.epic-kicker {
+  color: var(--accent-text);
+  font-family: var(--mono);
+  font-weight: 700;
+  margin: 0 0 .9rem;
+}
+.epic-caret { animation: epic-blink 1s steps(1) infinite; }
+@keyframes epic-blink { 50% { opacity: 0; } }
+.epic-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+.epic-fact {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  padding: 1rem;
+  border-radius: var(--radius);
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+}
+html[data-app="pcxx1"] .epic-fact { border-color: rgba(255,212,0,.35); }
+html[data-app="mailx"] .epic-fact { border-color: rgba(130,170,255,.35); }
+.epic-fact b {
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--accent-text);
+  min-width: 2.2rem;
+  text-align: center;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
+  font-family: var(--mono);
+}
+.epic-fact span { font-size: .92rem; }
+.epic-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: inherit;
+  font-weight: 800;
+  padding: .55rem .95rem;
+  border: 2px dashed var(--accent);
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+  cursor: not-allowed;
+  opacity: .85;
+  font-family: var(--mono);
+}
+.epic-soon small { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.epic-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.epic-reveal.epic-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .epic-reveal { opacity: 1; transform: none; }
+  .epic-caret { animation: none; }
+}
+.card { transition: border-color .2s, box-shadow .2s, transform .2s; }
+.card:hover { box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.card-mailx .badge-solid { background: transparent; border: 1px dashed var(--accent); color: var(--accent-text); }

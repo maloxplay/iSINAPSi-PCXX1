@@ -1,0 +1,111 @@
+/* iSINAPSi networKING – stile della sola pagina networking.html.
+   Base Matrix del sito (style.css); accento networKING #6D28D9 (header, pulsanti, selezioni)
+   e verde acido #B0FF00 dell'interfaccia solo come evidenziazione. Nessuna risorsa esterna. */
+html[data-app="networking"] { --lime: #B0FF00; --cyan: #38BDF8; --amber: #F59E0B; --red: #F87171; }
+html[data-app="networking"] body { font-family: var(--mono); font-size: 1rem; }
+html[data-app="networking"] .site-header { background: #000; box-shadow: 0 2px 0 var(--accent); }
+
+.nk-hero { position: relative; overflow: hidden; padding: 2.6rem 0 2.4rem;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,255,65,.035) 0 1px, transparent 1px 3px),
+    radial-gradient(60rem 30rem at 85% 10%, rgba(109,40,217,.28), transparent 60%),
+    linear-gradient(180deg, #021204 0%, #000 100%); }
+.nk-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 2rem; align-items: center; }
+.nk-hero h1 { font-size: clamp(1.8rem, 4.6vw, 3rem); text-shadow: 0 0 18px rgba(0,255,65,.35); }
+.nk-kicker { color: var(--lime); font-weight: 700; margin: 0 0 .9rem; }
+.nk-caret { animation: nk-blink 1s steps(1) infinite; }
+@keyframes nk-blink { 50% { opacity: 0; } }
+.nk-b-lime { border-color: var(--lime); color: var(--lime); }
+
+.nk-term { position: relative; background: #000; border: 1px solid var(--accent); border-radius: .5rem;
+  box-shadow: 0 0 0 1px rgba(0,255,65,.15), 0 0 32px rgba(109,40,217,.35); min-width: 0; }
+.nk-term-bar { display: flex; align-items: center; gap: .4rem; padding: .45rem .7rem; background: var(--accent);
+  color: #fff; border-radius: .45rem .45rem 0 0; font-size: .78rem; overflow: hidden; }
+.nk-term-bar span { width: .7rem; height: .7rem; border-radius: 50%; background: rgba(255,255,255,.55); flex: none; }
+.nk-term-bar b { margin-left: .4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.nk-term-body { margin: 0; border: 0; min-height: 17.5rem; padding: .9rem 1rem 3rem; font-size: .84rem; line-height: 1.55;
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); background: transparent; }
+.nk-term-body .ok { color: var(--lime); }
+.nk-term-body .warn { color: var(--amber); }
+.nk-term-body .info { color: var(--cyan); }
+.nk-egg { position: absolute; right: .7rem; bottom: .7rem; font: inherit; font-size: .78rem; cursor: pointer;
+  background: transparent; color: var(--accent-text); border: 1px dashed var(--accent); border-radius: .25rem; padding: .25rem .55rem; }
+.nk-egg:hover { background: var(--accent); color: #fff; }
+
+.nk-sec h2 { color: var(--text); }
+.nk-pr { color: var(--accent-text); margin-right: .35rem; }
+.nk-dim { color: var(--muted); font-weight: 400; }
+.nk-small { font-size: .85rem; }
+
+.nk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 0 0 1rem; }
+.nk-fact { border: 1px solid var(--line); background: var(--bg-elev); padding: 1rem; border-radius: var(--radius); display: flex; gap: .9rem; align-items: flex-start; }
+.nk-fact b { font-size: 2.2rem; line-height: 1; color: var(--lime); min-width: 2.2rem; text-align: center; text-shadow: 0 0 12px rgba(176,255,0,.35); }
+.nk-fact span { font-size: .92rem; }
+
+.nk-mod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.6rem; align-items: start;
+  padding: 1.6rem 0; border-top: 1px dashed var(--line); }
+.nk-mod:nth-of-type(even) .nk-mod-text { order: 2; }
+.nk-mod h3 { margin-top: .2rem; font-size: 1.3rem; color: var(--text); }
+.nk-tag { display: inline-block; margin: 0 0 .3rem; padding: .1rem .5rem; background: var(--accent); color: #fff;
+  font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: .2rem; }
+.nk-list { padding-left: 1.1rem; }
+.nk-list li::marker { content: "▸ "; color: var(--accent-text); }
+.nk-mod-shots { display: grid; gap: .9rem; min-width: 0; }
+.nk-mod-shots figure { margin: 0; }
+.nk-two { grid-template-columns: 1fr 1fr; }
+.nk-span { grid-column: 1 / -1; }
+.nk-sec figure { border-color: #0f3d1a; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.nk-sec figure:hover { border-color: var(--accent); box-shadow: 0 0 18px rgba(109,40,217,.35); }
+.nk-sec figure a { display: block; }
+
+.nk-tools { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem; counter-reset: nk; }
+.nk-tools li { counter-increment: nk; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--bg-elev); padding: .8rem .9rem; margin: 0; }
+.nk-tools li::before { content: "[" counter(nk) "/8] "; color: var(--lime); font-weight: 700; }
+.nk-tools b { color: var(--text); }
+.nk-tools span { display: block; color: var(--muted); font-size: .88rem; margin-top: .3rem; text-align: left; }
+.nk-gallery { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.nk-gallery figure { margin: 0; }
+
+.nk-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.nk-small-fig { max-width: 30rem; }
+
+.nk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .9rem; margin: 1rem 0 1.4rem; }
+.nk-stat { border: 1px solid var(--accent); background: linear-gradient(180deg, rgba(109,40,217,.16), transparent); padding: 1rem; border-radius: var(--radius); }
+.nk-stat b { display: block; font-size: clamp(1.7rem, 4vw, 2.3rem); color: var(--lime); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.nk-stat span { font-size: .85rem; color: var(--muted); }
+.nk-spec th { width: 34%; }
+
+.nk-soon { display: inline-flex; align-items: center; gap: .5rem; font: inherit; font-weight: 800; padding: .55rem .95rem;
+  border: 2px dashed var(--accent); border-radius: .25rem; background: rgba(109,40,217,.12); color: var(--accent-text); cursor: not-allowed; opacity: .85; }
+.nk-soon small { font-weight: 700; color: var(--lime); text-transform: uppercase; letter-spacing: .08em; }
+
+.nk-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.nk-reveal.nk-in { opacity: 1; transform: none; }
+
+#nk-rain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .6s; }
+#nk-rain.on { opacity: .9; }
+.nk-rain-hint { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 91; background: #000;
+  color: var(--lime); border: 1px solid var(--accent); padding: .35rem .7rem; font-size: .8rem; border-radius: .25rem; }
+
+@media (max-width: 56rem) {
+  .nk-hero-grid, .nk-mod, .nk-cols { grid-template-columns: minmax(0, 1fr); }
+  .nk-mod:nth-of-type(even) .nk-mod-text { order: 0; }
+}
+@media (max-width: 40rem) {
+  .nk-two { grid-template-columns: 1fr; }
+  .nk-term-body { font-size: .76rem; min-height: 0; }
+  .nk-spec th { width: auto; }
+  .nk-spec th, .nk-spec td { display: block; width: 100%; }
+  .nk-spec th { border-bottom: 0; padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nk-reveal { opacity: 1; transform: none; }
+}
+
+/* Testo monospace: niente giustificazione dove creerebbe spazi enormi */
+html[data-app="networking"] .nk-tools li,
+html[data-app="networking"] .nk-tools li span,
+html[data-app="networking"] main .nk-list li { text-align: left; }
+@media (max-width: 40rem) {
+  html[data-app="networking"] main :is(p, li) { text-align: left; }
+}
