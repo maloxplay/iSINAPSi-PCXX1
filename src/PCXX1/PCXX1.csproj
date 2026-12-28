@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>11.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RootNamespace></RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Deterministic>true</Deterministic>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Flavor)' == 'Lite'">
+    <DefineConstants>$(DefineConstants);LITE</DefineConstants>
+    <AssemblyName>iSINAPSi-PCXX1-Lite-Portable</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Flavor)' != 'Lite'">
+    <AssemblyName>iSINAPSi-PCXX1-Pro-Portable</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="SISTEMI.txt" LogicalName="SISTEMI.txt" />
+    <EmbeddedResource Include="LICENZA.txt" LogicalName="LICENZA.txt" />
+    <EmbeddedResource Include="oui-fonte.txt" LogicalName="oui-fonte.txt" />
+    <EmbeddedResource Include="Scripts.AuditSicurezza.ps1" LogicalName="Scripts.AuditSicurezza.ps1" />
+    <EmbeddedResource Include="Scripts.Blocca_WindowsUpdate.ps1" LogicalName="Scripts.Blocca_WindowsUpdate.ps1" />
+    <EmbeddedResource Include="Scripts.CorreggiAudit.ps1" LogicalName="Scripts.CorreggiAudit.ps1" />
+    <EmbeddedResource Include="Scripts.ElencoAvvioAttivita.ps1" LogicalName="Scripts.ElencoAvvioAttivita.ps1" />
+    <EmbeddedResource Include="Scripts.ElencoWU.ps1" LogicalName="Scripts.ElencoWU.ps1" />
+    <EmbeddedResource Include="Scripts.EventiErrore.ps1" LogicalName="Scripts.EventiErrore.ps1" />
+    <EmbeddedResource Include="Scripts.Inventario.ps1" LogicalName="Scripts.Inventario.ps1" />
+    <EmbeddedResource Include="Scripts.ProgrammiAvvio.ps1" LogicalName="Scripts.ProgrammiAvvio.ps1" />
+    <EmbeddedResource Include="Scripts.ProgrammiInstallati.ps1" LogicalName="Scripts.ProgrammiInstallati.ps1" />
+    <EmbeddedResource Include="Scripts.PuliziaTemp.ps1" LogicalName="Scripts.PuliziaTemp.ps1" />
+    <EmbeddedResource Include="Scripts.PuliziaWU.ps1" LogicalName="Scripts.PuliziaWU.ps1" />
+    <EmbeddedResource Include="Scripts.PuntoRipristino.ps1" LogicalName="Scripts.PuntoRipristino.ps1" />
+    <EmbeddedResource Include="Scripts.Remoto.ps1" LogicalName="Scripts.Remoto.ps1" />
+    <EmbeddedResource Include="Scripts.ReportSistema.ps1" LogicalName="Scripts.ReportSistema.ps1" />
+    <EmbeddedResource Include="Scripts.Ripristina_WindowsUpdate.ps1" LogicalName="Scripts.Ripristina_WindowsUpdate.ps1" />
+    <EmbeddedResource Include="Scripts.SaluteDischi.ps1" LogicalName="Scripts.SaluteDischi.ps1" />
+    <EmbeddedResource Include="Scripts.Spooler.ps1" LogicalName="Scripts.Spooler.ps1" />
+    <EmbeddedResource Include="Scripts.StatoWU.ps1" LogicalName="Scripts.StatoWU.ps1" />
+    <EmbeddedResource Include="Scripts.TestRemoto.ps1" LogicalName="Scripts.TestRemoto.ps1" />
+    <EmbeddedResource Include="logo.png" LogicalName="logo.png" />
+    <EmbeddedResource Include="Ricette.controllo-pre-migrazione.json" LogicalName="Ricette.controllo-pre-migrazione.json" />
+    <EmbeddedResource Include="Ricette.pc-nuovo-cliente.json" LogicalName="Ricette.pc-nuovo-cliente.json" />
+    <EmbeddedResource Include="Ricette.pulizia-periodica.json" LogicalName="Ricette.pulizia-periodica.json" />
+    <EmbeddedResource Include="Ricette.riparazione-windows.json" LogicalName="Ricette.riparazione-windows.json" />
+    <EmbeddedResource Include="oui.tsv.gz" LogicalName="oui.tsv.gz" />
+  </ItemGroup>
+</Project>

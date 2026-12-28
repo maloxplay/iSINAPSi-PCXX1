@@ -1,0 +1,17 @@
+{
+  "formato": "isinapsi-pcxx1-profilo/1",
+  "nome": "Controllo pre-migrazione",
+  "descrizione": "Prima di sostituire, reinstallare o virtualizzare un PC: raccoglie ciò che serve per non perdere nulla. Inventario completo (programmi da reinstallare, licenza, driver), salute dei dischi, sicurezza (con BitLocker attivo recupera prima la chiave di ripristino), errori degli ultimi 14 giorni, integrità di Windows, copia dei soli preferiti dei browser (mai le password). Non modifica nulla.",
+  "autore": "iSINAPSi PCXX1",
+  "fermaSuErrore": false,
+  "puntoRipristino": false,
+  "report": { "html": true, "json": true },
+  "passi": [
+    { "id": "inventario", "azione": "inventario", "nome": "Inventario completo (con driver)", "parametri": { "driver": true } },
+    { "id": "smart", "azione": "dischi.smart", "nome": "Salute dei dischi (SMART)" },
+    { "id": "audit", "azione": "audit.sicurezza", "nome": "Controllo di sicurezza (BitLocker, TPM, Secure Boot)" },
+    { "id": "eventi", "azione": "eventi.errori", "nome": "Errori di Windows degli ultimi 14 giorni", "parametri": { "giorni": 14 } },
+    { "id": "dism", "azione": "riparazione.dism.verifica", "nome": "Integrità dell'immagine di Windows (DISM CheckHealth)" },
+    { "id": "preferiti", "azione": "browser.preferiti", "nome": "Esporta i preferiti dei browser (senza password)" }
+  ]
+}

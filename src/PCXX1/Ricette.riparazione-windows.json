@@ -1,0 +1,15 @@
+{
+  "formato": "isinapsi-pcxx1-profilo/1",
+  "nome": "Riparazione di Windows",
+  "descrizione": "Riparazione standard dei file di sistema quando Windows è instabile o dà errori. Verifica l'immagine (DISM CheckHealth, sola lettura), la ripristina (DISM RestoreHealth, serve Internet o Windows Update attivo) e controlla i file di sistema (SFC /scannow); chiude con la salute dei dischi. I passi di riparazione chiedono conferma e prima viene creato un punto di ripristino.",
+  "autore": "iSINAPSi PCXX1",
+  "fermaSuErrore": true,
+  "puntoRipristino": true,
+  "report": { "html": true, "json": true },
+  "passi": [
+    { "id": "verifica", "azione": "riparazione.dism.verifica", "nome": "DISM CheckHealth (sola lettura)" },
+    { "id": "dism", "azione": "riparazione.dism", "nome": "DISM RestoreHealth", "conferma": true },
+    { "id": "sfc", "azione": "riparazione.sfc", "nome": "SFC /scannow", "conferma": true },
+    { "id": "smart", "azione": "dischi.smart", "nome": "Salute dei dischi (SMART)" }
+  ]
+}

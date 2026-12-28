@@ -1,0 +1,16 @@
+{
+  "formato": "isinapsi-pcxx1-profilo/1",
+  "nome": "Pulizia periodica",
+  "descrizione": "Manutenzione ricorrente per liberare spazio. Controlla prima la salute dei dischi, poi esegue la pulizia rapida (Temp dell'utente, Cestino, cache dei browser chiusi) e quella dei file temporanei; se restano meno di 30 GB liberi elimina gli aggiornamenti di Windows già installati; infine elenca i programmi da aggiornare. ELIMINA FILE in modo non reversibile: prova prima a vuoto.",
+  "autore": "iSINAPSi PCXX1",
+  "fermaSuErrore": true,
+  "puntoRipristino": true,
+  "report": { "html": true, "json": true },
+  "passi": [
+    { "id": "smart", "azione": "dischi.smart", "nome": "Salute dei dischi (SMART)" },
+    { "id": "rapida", "azione": "pulizia.rapida", "nome": "Pulizia rapida (Temp utente, Cestino, cache browser)" },
+    { "id": "temp", "azione": "pulizia.temp", "nome": "Pulizia dei file temporanei", "parametri": { "prefetch": false, "dism": false } },
+    { "id": "wu", "azione": "pulizia.aggiornamenti", "nome": "Aggiornamenti di Windows già scaricati", "se": { "spazioLiberoGBMinoreDi": 30 }, "continuaSuErrore": true },
+    { "id": "winget", "azione": "winget.elenco", "nome": "Programmi da aggiornare (winget)", "se": { "winget": true }, "continuaSuErrore": true }
+  ]
+}

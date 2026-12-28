@@ -1,6 +1,30 @@
 # Changelog
 Tutte le modifiche rilevanti di iSINAPSi™ PCXX1™. Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/); versioni secondo [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.4.0-beta14] – 2026-12-28 · non pubblicata
+
+### Interfaccia: sezioni raggruppate
+- Colonna di sinistra ridotta a gruppi da tecnico: **INTERVENTO**, **SPAZIO E PULIZIA**, **SISTEMA**, **RIPARAZIONE**, **RETE**, **AUTOMAZIONE**, **STRUMENTI** (Pro). Lite: **SPAZIO E PULIZIA**, **SISTEMA**, **RETE**, **PRONTO SOCCORSO**, **STRUMENTI**.
+- Registro attività in stile Matrix (Consolas verde `#00FF41` su nero). Accento PCXX1 `#FFD400` per la modalità Live.
+- Lite e Pro dallo stesso codice (`Flavor=Lite` / Pro). La Lite resta senza richiesta di amministratore all'avvio.
+
+### Pronto Soccorso Live (WinPE / volumi offline)
+- Rilevamento Windows PE / WinRE (chiave `MiniNT`, `MININT`, unità `X:`) con evidenza in finestra e registro.
+- Scansione dei volumi con `\Windows`, versione/build, stato BitLocker e sblocco con chiave di ripristino (`manage-bde`).
+- Backup automatico degli hive offline `SYSTEM` e `SOFTWARE` prima delle modifiche.
+- DISM offline: `RevertPendingActions`, elenco pacchetti (più recenti prima, evidenza CU/SSU), rimozione pacchetti e driver `oemNN.inf`, pausa Windows Update nell'hive offline, `SFC` con `/offbootdir` e `/offwindir`.
+- Controllo salute disco prima degli interventi rischiosi; triage minidump e `System.evtx` offline; servizi di terze parti `Start=4`; Safe Mode minimo o con rete via `bcdedit /store`.
+- Riparazione avvio solo GPT **oppure** MBR, con backup dei primi 512 byte e del BCD; `bcdboot /f UEFI` oppure `bootsect /nt60` + `bcdboot /f BIOS`.
+- Procedura guidata che genera lo script per creare ISO/USB WinPE sul PC del tecnico (ADK + WinPE-NetFx oppure WinRE locale). Nessun file Microsoft incluso.
+
+### Analisi spazio, «A cosa serve», Quarantena
+- Pannello offline **A cosa serve** con dizionario interno, metadati e badge Sicuro / Attenzione / Critico di sistema.
+- Su Windows in esecuzione: Cestino oppure **Quarantena PCXX1**. In Live (e online): quarantena su cartella locale o USB, manifesto JSON (percorso originale, data, attributi, SHA-256).
+- **Ripristina da Quarantena**: singolo elemento o intera sessione, con verifica di integrità.
+
+### Test
+- Compilazione Pro e Lite (`net48`) e 14 test automatici su Linux (rilevamento WinPE, comandi DISM/BCD, parser pacchetti/driver/BitLocker, dizionario file, quarantena e ripristino, script WinPE).
+
 ## [1.4.0-beta13] – 2026-11-28
 
 ### Testi dell'interfaccia

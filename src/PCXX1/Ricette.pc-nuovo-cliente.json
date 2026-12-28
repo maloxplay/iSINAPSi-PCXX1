@@ -1,0 +1,17 @@
+{
+  "formato": "isinapsi-pcxx1-profilo/1",
+  "nome": "PC nuovo cliente (presa in carico)",
+  "descrizione": "Prima presa in carico di un PC che non conosci: fotografa lo stato del sistema senza toccarlo. Inventario di hardware, programmi e licenza; salute dei dischi; controllo di sicurezza (antivirus, firewall, BitLocker, aggiornamenti); aggiornamenti di Windows e dei programmi disponibili; errori degli ultimi 7 giorni. Ideale da allegare al modulo di autorizzazione e al preventivo.",
+  "autore": "iSINAPSi PCXX1",
+  "fermaSuErrore": false,
+  "puntoRipristino": false,
+  "report": { "html": true, "json": true },
+  "passi": [
+    { "id": "inventario", "azione": "inventario", "nome": "Inventario del PC (hardware, software, licenza)" },
+    { "id": "smart", "azione": "dischi.smart", "nome": "Salute dei dischi (SMART)" },
+    { "id": "audit", "azione": "audit.sicurezza", "nome": "Controllo di sicurezza" },
+    { "id": "wu", "azione": "wu.elenco", "nome": "Aggiornamenti di Windows disponibili", "continuaSuErrore": true },
+    { "id": "winget", "azione": "winget.elenco", "nome": "Aggiornamenti dei programmi (winget)", "se": { "winget": true }, "continuaSuErrore": true },
+    { "id": "eventi", "azione": "eventi.errori", "nome": "Errori di Windows degli ultimi 7 giorni", "parametri": { "giorni": 7 } }
+  ]
+}

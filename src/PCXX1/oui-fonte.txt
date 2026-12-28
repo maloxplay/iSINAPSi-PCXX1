@@ -1,0 +1,5 @@
+Fonte: https://standards-oui.ieee.org/oui/oui.csv
+Registro: IEEE Registration Authority, MA-L (OUI a 24 bit), dati pubblici
+Scaricato: 2026-11-27 23:33 UTC
+SHA-256 del file originale: b50aa579ad9a193cd6ad027f27495089afb7d7f713499e0d0b14659e613c86b7
+Voci MA-L: 40562

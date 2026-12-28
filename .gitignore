@@ -1,4 +1,4 @@
-# Compilazione e strumenti di sviluppo (il repository pubblica solo documentazione)
+# Compilazione e strumenti di sviluppo
 bin/
 obj/
 *.user

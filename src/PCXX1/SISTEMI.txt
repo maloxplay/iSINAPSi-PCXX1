@@ -1,0 +1,10 @@
+Versioni di Windows supportate:
+- Windows 11 (x64), tutte le edizioni: Home, Pro, Enterprise, Education.
+- Windows 10 versione 1607 (Anniversary Update) o successiva, x64 e x86 (32 bit), tutte le edizioni: Home, Pro, Enterprise, Education.
+Requisito: .NET Framework 4.8 o successivo (chiave di registro Release >= 528040). È già incluso in Windows 11 e in Windows 10 dalla versione 1903; su Windows 10 dalla 1607 alla 1809 va installato da Microsoft: https://dotnet.microsoft.com/download/dotnet-framework/net48
+La scheda Recupero usa Windows File Recovery di Microsoft, che richiede Windows 10 versione 2004 (build 19041) o successiva oppure Windows 11; sulle versioni precedenti gli altri strumenti della scheda (Cestino, copie shadow, Cronologia file) restano disponibili.
+Non supportati:
+- Windows 7, 8, 8.1 e le versioni di Windows 10 precedenti alla 1607.
+- Windows su ARM64: non verificato; il programma di installazione si rifiuta di procedere.
+- Windows Server: l'app si avvia, ma il punto di ripristino (Checkpoint-Computer) funziona solo sulle versioni desktop di Windows con la Protezione sistema attiva.
+Fonti: Microsoft Learn, ".NET Framework versions and dependencies" (https://learn.microsoft.com/dotnet/framework/install/versions-and-dependencies) e "How to determine which .NET Framework versions are installed" (https://learn.microsoft.com/dotnet/framework/install/how-to-determine-which-versions-are-installed); documentazione Microsoft di Checkpoint-Computer.
