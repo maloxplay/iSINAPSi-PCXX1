@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-24T13:36:58+01:00",
+  "updated_at": "2026-12-29T14:42:32+01:00",
   "products": {
     "pcxx1": {
       "id": "pcxx1",
       "name": "PCXX1",
       "repo": "maloxplay/iSINAPSi-PCXX1",
       "status": "available",
-      "total": 94,
+      "total": 96,
       "releases": [
         {
           "tag": "v1.4.0-beta13",
           "prerelease": true,
           "published_at": "2026-11-27T23:36:20Z",
-          "download_count": 38
+          "download_count": 40
         },
         {
           "tag": "v1.4.0-beta12",
